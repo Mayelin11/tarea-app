@@ -1,24 +1,38 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+
+import Home from "./pages/Home";
+import Sumadora from "./pages/Sumadora";
+import Traductor from "./pages/Traductor";
+import Tabla from "./pages/Tabla";
+import Experiencia from "./pages/Experiencia";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div>
+        <nav style={{ background: "#333", padding: "10px" }}>
+          <h2 style={{ color: "blue" }}>Mi Aplicación</h2>
+          
+          <ul style={{ listStyle: "none", display: "flex", gap: "15px" }}>
+            <li><Link style={{ color: "white" }} to="/">Inicio</Link></li>
+            <li><Link style={{ color: "white" }} to="/sumadora">Sumadora</Link></li>
+            <li><Link style={{ color: "white" }} to="/traductor">Traductor</Link></li>
+            <li><Link style={{ color: "white" }} to="/tabla">Tabla</Link></li>
+            <li><Link style={{ color: "white" }} to="/experiencia">Experiencia</Link></li>
+          </ul>
+        </nav>
+
+        <div style={{ padding: "20px" }}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/sumadora" element={<Sumadora />} />
+            <Route path="/traductor" element={<Traductor />} />
+            <Route path="/tabla" element={<Tabla />} />
+            <Route path="/experiencia" element={<Experiencia />} />
+          </Routes>
+        </div>
+      </div>
+    </Router>
   );
 }
 
